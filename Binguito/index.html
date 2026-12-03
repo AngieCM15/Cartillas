@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101b70">
+
+    <link rel="icon" type="image/png" href="img/logo-sv.png">
+
+    <title>S&V | Control de Cartillas</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado">
+        <img
+            src="img/imagen.jpeg"
+            alt="S&V"
+            class="logo-superior"
+        >
+    </header>
+
+    <!-- SELECTOR Y ACCIONES -->
+    <section class="barra-superior">
+
+        <div class="selector-cartilla">
+
+            <div class="selector-label">
+                <span>📒</span>
+                <strong>Cartilla</strong>
+            </div>
+
+            <select
+                id="selectorCartilla"
+                onchange="cambiarCartilla(this.value)"
+            ></select>
+
+            <input
+                type="text"
+                id="tituloCartilla"
+                placeholder="Nombre de cartilla"
+                maxlength="80"
+                onchange="cambiarTitulo(this.value)"
+            >
+
+        </div>
+
+        <nav class="barra-acciones">
+
+            <button
+                class="btn btn-primary"
+                onclick="crearCartilla()"
+            >
+                ＋ Nueva
+            </button>
+
+            <button
+                class="btn btn-light"
+                onclick="reiniciarCirculos()"
+            >
+                ↻ Reiniciar
+            </button>
+
+            <button
+                class="btn btn-danger"
+                onclick="eliminarActual()"
+            >
+                🗑 Eliminar
+            </button>
+
+        </nav>
+
+    </section>
+
+    <!-- CARTILLA Y BOLILLERO -->
+    <section class="zona-juego">
+
+        <!-- CARTILLA -->
+        <main class="cartilla">
+
+            <div class="cartilla-titulo">
+
+                <div>
+                    <span class="etiqueta">S&V · CARTILLA</span>
+                    <h2>Mi cartilla</h2>
+                </div>
+
+                <div class="cartilla-total">
+                    <span>30</span>
+                    <small>números</small>
+                </div>
+
+            </div>
+
+            <div class="grid" id="cuadros"></div>
+
+        </main>
+
+        <!-- BOLILLERO -->
+        <aside class="bolillero">
+
+            <div class="bolillero-header">
+
+                <div class="bolillero-logo">
+                    S&V
+                </div>
+
+                <div>
+                    <h2>BOLILLERO</h2>
+                    <p>Sorteo aleatorio · 1 al 30</p>
+                </div>
+
+            </div>
+
+            <!-- MÁQUINA -->
+            <div class="maquina" id="maquina">
+
+                <div class="maquina-luz luz-1"></div>
+                <div class="maquina-luz luz-2"></div>
+                <div class="maquina-luz luz-3"></div>
+
+                <div class="bola" id="bolaActual">
+                    <span id="numeroSorteado">?</span>
+                </div>
+
+                <div class="maquina-brillo"></div>
+
+            </div>
+
+            <!-- BOTÓN SORTEAR -->
+            <button
+                class="btn btn-sortear"
+                id="btnSortear"
+                onclick="alternarAutomatico()"
+            >
+                🎱 INICIAR BOLILLERO
+            </button>
+
+            <!-- MENSAJE -->
+            <div
+                class="mensaje-sorteo"
+                id="estadoSorteo"
+            >
+                ¡Lista para comenzar!
+            </div>
+
+            <!-- PROGRESO -->
+            <div class="contador-bolillero">
+
+                <div>
+                    <span
+                        class="contador-grande"
+                        id="totalSorteados"
+                    >0</span>
+
+                    <span class="contador-separador">
+                        / 150
+                    </span>
+                </div>
+
+                <p>Marcas realizadas en esta cartilla</p>
+
+                <div class="barra-progreso">
+                    <div id="barraProgreso"></div>
+                </div>
+
+            </div>
+
+            <!-- HISTORIAL DE NÚMEROS -->
+            <div class="panel-historial">
+
+                <div class="panel-historial-titulo">
+                    <h3>📋 Números sorteados</h3>
+                    <span id="cantidadHistorial">0</span>
+                </div>
+
+                <p class="historial-ayuda">
+                    En orden de salida. Toca una bolilla
+                    para ver su detalle.
+                </p>
+
+                <div
+                    id="historialSorteo"
+                    class="lista-bolillas"
+                >
+                    <p class="vacio">
+                        Todavía no hay números sorteados.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- REINICIAR BOLILLERO -->
+            <button
+                class="btn btn-reset-sorteo"
+                onclick="reiniciarSorteo()"
+            >
+                ↻ Reiniciar bolillero
+            </button>
+
+        </aside>
+
+    </section>
+
+    <!-- PARTICIPANTES -->
+    <section class="panel-general">
+
+        <div class="seccion-titulo">
+
+            <div>
+                <span class="etiqueta">RESUMEN</span>
+                <h2>Participantes</h2>
+            </div>
+
+            <span class="icono-seccion">👥</span>
+
+        </div>
+
+        <p class="texto-ayuda">
+            Cuenta las participaciones de todas tus cartillas.
+        </p>
+
+        <div
+            class="lista-contador"
+            id="contador"
+        ></div>
+
+    </section>
+
+    <!-- HISTORIAL DE CARTILLAS -->
+    <section class="panel-general">
+
+        <div class="seccion-titulo">
+
+            <div>
+                <span class="etiqueta">TUS REGISTROS</span>
+                <h2>Historial de cartillas</h2>
+            </div>
+
+            <span class="icono-seccion">📚</span>
+
+        </div>
+
+        <div id="historialCartillas"></div>
+
+    </section>
+
+    <footer class="pie">
+        💜 S&V · Control de cartillas
+    </footer>
+
+</div>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
